@@ -1,26 +1,174 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f4efe6;
+  --bg-elevated: #fffcf7;
+  --ink: #1c2421;
+  --ink-muted: #5c6762;
+  --teal: #1f5f58;
+  --teal-deep: #143d39;
+  --amber: #c07a28;
+  --amber-soft: #f3dfc0;
+  --rose: #b44a4a;
+  --sage: #d8e3dc;
+  --line: rgba(28, 36, 33, 0.08);
+  --shadow: 0 12px 40px rgba(20, 61, 57, 0.08);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-rose: var(--rose);
+  --color-sage: var(--sage);
+  --font-display: var(--font-libre);
+  --font-body: var(--font-figtree);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(192, 122, 40, 0.12), transparent 32%),
+    radial-gradient(circle at 20% 80%, rgba(31, 95, 88, 0.08), transparent 28%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), sans-serif;
+  min-height: 100dvh;
+}
+
+::selection {
+  background: rgba(31, 95, 88, 0.18);
+}
+
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: white;
+  padding: 0.85rem 1.25rem;
+}
+
+.btn-primary:hover {
+  background: var(--teal-deep);
+}
+
+.btn-secondary {
+  background: white;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 0.75rem 1rem;
+}
+
+.btn-amber {
+  background: var(--amber);
+  color: white;
+  padding: 0.75rem 1rem;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 0.5rem 0.75rem;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: white;
+  padding: 0.85rem 1rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input:focus {
+  border-color: rgba(31, 95, 88, 0.45);
+  box-shadow: 0 0 0 4px rgba(31, 95, 88, 0.08);
+}
+
+.label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.45rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.chip-positive {
+  background: rgba(31, 95, 88, 0.12);
+  color: var(--teal-deep);
+}
+
+.chip-negative {
+  background: rgba(180, 74, 74, 0.12);
+  color: var(--rose);
+}
+
+.chip-neutral {
+  background: rgba(28, 36, 33, 0.06);
+  color: var(--ink-muted);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.45s ease both;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
 }
